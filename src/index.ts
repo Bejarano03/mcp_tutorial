@@ -43,3 +43,15 @@ interface AlertFeature {
         headline?: string;
     };
 }
+
+// Format alert data
+function formatAlert(feature: AlertFeature): string {
+    const props = feature.properties;
+    return [
+        `Event: ${props.event || "Unknown"}`,
+        `Area: ${props.areaDesc || "Unknown"}`,
+        `Severity: ${props.severity || "Unknown"}`,
+        `Status: ${props.status || "Unknown"}`,
+        `Headline: ${props.headline || "Unknown"}`,
+    ].join("\n");
+}
