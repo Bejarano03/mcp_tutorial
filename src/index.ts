@@ -14,3 +14,32 @@ const server = new McpServer({
         tools: {},
     },
 });
+
+// Helper function for making API requests
+async function makeNWSRequest<T>(url: string): Promise<T | null> {
+    const headers = {
+        "User-Agent": USER_AGENT,
+        Accept: "appliacation/geo+json"
+    };
+
+    try {
+        const response = await fetch(url, { headers });
+        if (!response.ok) {
+            throw new Error(`HTTP error! stats: ${response.status}`);
+        }
+        return (await response.json()) as T;
+    } catch (error) {
+        console.error("Error making NWS request:", error);
+        return null;
+    }
+}
+
+interface AlertFeature {
+    properties: {
+        event?: string;
+        areaDesc?: string;
+        severity?: string;
+        status?: string;
+        headline?: string;
+    };
+}
