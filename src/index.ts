@@ -55,3 +55,28 @@ function formatAlert(feature: AlertFeature): string {
         `Headline: ${props.headline || "Unknown"}`,
     ].join("\n");
 }
+
+interface ForecastPeriod {
+    name?: string;
+    temperature?: string;
+    temperatureUnit?: string,
+    windSpeed?: string,
+    windDirection?: string,
+    shortForecast?: string,
+}
+
+interface AlertsResponse {
+    features: AlertFeature[];
+}
+
+interface PointsResponse {
+    properties: {
+        forecast?: string;
+    }
+}
+
+interface ForecastResponse {
+    properties: {
+        periods: ForecastPeriod[];
+    }
+}
